@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Wiping &amp; Security Process — CircuitLoop | Ghaziabad &amp; Noida</title>
+  <meta name="description" content="Learn how CircuitLoop wipes data from retired laptops, desktops, servers, and office printers using NIST SP 800-88 Rev. 1 procedures, serial-wise verification logs, and CPCB/SPCB-authorized recycling partners." />
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-alt: #eef0ea;
+      --ink: #17201c;
+      --muted: #52615a;
+      --line: #d6dcd5;
+      --brand: #134031;
+      --brand-hover: #0d2f24;
+      --brand-soft: #e2ece7;
+      --accent: #b86b24;
+      --radius: 10px;
+      --max: 1120px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    code {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 1px 6px;
+      color: var(--brand);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      color: var(--brand);
+      white-space: nowrap;
+    }
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--brand);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    nav a:hover { color: var(--brand); }
+    nav a.active {
+      color: var(--brand);
+      font-weight: 600;
+    }
+    .nav-cta {
+      background: var(--brand);
+      color: #fff !important;
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 13.5px;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--brand-hover); }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 48px;
+      border-bottom: 1px solid var(--line);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brand);
+      margin-bottom: 18px;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .eyebrow {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(30px, 4.2vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+    }
+    .hero-sub {
+      margin: 0 0 26px;
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 700px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14.5px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .btn-secondary:hover { border-color: var(--brand); color: var(--brand); }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .pillar-card strong {
+      display: block;
+      font-size: 15px;
+      color: var(--brand);
+      margin-bottom: 5px;
+    }
+    .pillar-card span {
+      display: block;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section.block {
+      padding: 54px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 30px;
+    }
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(23px, 3vw, 30px);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    /* 5-Step Procedure */
+    .steps-stack {
+      display: grid;
+      gap: 14px;
+    }
+    .proc-step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .proc-num {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border-radius: 6px;
+      padding: 7px 10px;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+    .proc-body h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+    .proc-body p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .proc-body ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .proc-body li { margin-bottom: 4px; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 13.5px;
+    }
+    thead th {
+      background: var(--surface-alt);
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+    tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid #e4e8e4;
+      vertical-align: top;
+      color: var(--muted);
+    }
+    tbody td:first-child {
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    .method-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      white-space: nowrap;
+    }
+    .method-destroy {
+      background: #f9ebd9;
+      color: #8a4b12;
+    }
+
+    /* Two-column Trust & Legal */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .info-card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      letter-spacing: -0.015em;
+      color: var(--brand);
+    }
+    .info-card p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .check-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 13.8px;
+    }
+    .check-list li {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 9px;
+      align-items: start;
+      color: var(--ink);
+    }
+    .check-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .scope-note {
+      margin-top: 20px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .scope-note strong { color: var(--ink); }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 10px;
+      max-width: 820px;
+    }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 15px 18px;
+    }
+    details.faq-item summary {
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-family: var(--mono);
+      font-size: 18px;
+      color: var(--brand);
+      line-height: 1;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Bottom CTA */
+    .cta-band {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cta-card {
+      background: var(--brand);
+      color: #f3f7f5;
+      border-radius: 12px;
+      padding: 34px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .cta-card h2 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 2.8vw, 28px);
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    .cta-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #d6e4dd;
+      max-width: 540px;
+    }
+    .cta-card .btn-light {
+      background: #fff;
+      color: var(--brand);
+      font-weight: 700;
+    }
+    .cta-card .btn-light:hover { background: #e8f0ec; }
+
+    /* Footer */
+    footer {
+      padding: 28px 0 40px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .footer-links a:hover { color: var(--brand); }
+
+    @media (max-width: 880px) {
+      .pillar-grid, .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      nav a:not(.nav-cta):not(.active) { display: none; }
+      .hero { padding: 38px 0 34px; }
+      section.block { padding: 40px 0; }
+      .proc-step { grid-template-columns: 1fr; gap: 10px; }
+      .proc-num { width: fit-content; }
+      .cta-card { padding: 26px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="7 19 3 19 6 13"></polyline>
+            <polyline points="17 5 21 5 18 11"></polyline>
+            <path d="M21 15l-3 5-3-1"></path>
+            <path d="M12 3l4 7H8l4-7z"></path>
+            <path d="M7 19h10"></path>
+          </svg>
+        </span>
+        <span>CircuitLoop</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="data-security.html" class="active">Data Security</a>
+        <a href="index.html#quote" class="nav-cta">Request Pickup</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <a href="index.html" class="back-link">&larr; Back to CircuitLoop Home</a>
+        <span class="eyebrow">Data Sanitization &amp; Chain-of-Custody SOP</span>
+        <h1>How We Wipe Every Laptop, PC &amp; Office Device — Safely &amp; Legally</h1>
+        <p class="hero-sub">
+          Handing over retired corporate laptops, desktops, servers, or printers shouldn&rsquo;t feel like a data-leak risk. We follow a documented, serial-number-tracked sanitization workflow aligned with <strong>NIST SP 800-88 Rev. 1</strong> guidelines—and route every non-reusable device through <strong>CPCB/SPCB-authorized recycling partners</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="#procedure" class="btn btn-primary">See 5-Step Procedure</a>
+          <a href="#matrix" class="btn btn-secondary">Storage-Type Wipe Matrix</a>
+        </div>
+
+        <div class="pillar-grid">
+          <div class="pillar-card">
+            <strong>No Casual Formats</strong>
+            <span>Quick formatting and factory resets leave recoverable traces. We match the sanitization method to the exact storage media.</span>
+          </div>
+          <div class="pillar-card">
+            <strong>Serial-Level Audit Trail</strong>
+            <span>Every drive is logged by asset tag, model, capacity, serial number, method used, pass/fail status, and log integrity hash.</span>
+          </div>
+          <div class="pillar-card">
+            <strong>Two Distinct Certificates</strong>
+            <span>Clear separation between your Data Erasure Report and the authorized partner&rsquo;s E-Waste Recycling Documentation.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="procedure">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our 5-Step Secure Data Wiping Procedure</h2>
+          <p>Every corporate batch—from 5 office laptops to full floor refreshes—follows the same documented workflow before any unit is resold or recycled.</p>
+        </div>
+
+        <div class="steps-stack">
+          <div class="proc-step">
+            <div class="proc-num">STEP 01</div>
+            <div class="proc-body">
+              <h3>Pre-Pickup Readiness &amp; Written Handover Manifest</h3>
+              <p>Before hardware leaves your office, we confirm asset counts, record serial numbers or asset tags, and verify access readiness so devices aren&rsquo;t left locked or unverified.</p>
+              <ul>
+                <li>Signed gate pass / handover sheet matching unit counts</li>
+                <li>Checklist for BIOS passwords, BitLocker keys, Apple Activation Lock &amp; MDM/Intune unenrollment</li>
+                <li>Optional pre-pickup photo log of drives and serial labels</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="proc-step">
+            <div class="proc-num">STEP 02</div>
+            <div class="proc-body">
+              <h3>Isolated Intake &amp; Storage Media Classification</h3>
+              <p>Devices are processed strictly in an isolated, offline wiping workflow—never connected to public internet or mixed with resale stock. Each storage medium is inspected and classified separately.</p>
+              <ul>
+                <li>Separates spinning HDDs, SATA SSDs, NVMe SSDs, USB/flash, and printer/MFP internal drives</li>
+                <li>Flags dead, bad-sector, unreadable, or firmware-locked drives immediately for physical destruction</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="proc-step">
+            <div class="proc-num">STEP 03</div>
+            <div class="proc-body">
+              <h3>NIST SP 800-88 Rev. 1 Sanitization Execution</h3>
+              <p>We apply the proper sanitization tier—<strong>Clear</strong>, <strong>Purge</strong>, or <strong>Destroy</strong>—based on drive technology rather than using one generic wipe tool for everything.</p>
+              <ul>
+                <li><strong>NVMe / SATA SSDs:</strong> Firmware-level sanitization (e.g., <code>NVMe Sanitize</code> / <code>ATA Secure Erase</code> / Crypto Erase) to clear hidden wear-leveling blocks</li>
+                <li><strong>Spinning HDDs:</strong> Full-sector overwrite + verification pass (e.g., <code>nwipe</code> zero/verify)</li>
+                <li><strong>Office Printers &amp; Network Gear:</strong> NVRAM / startup-config purge plus internal drive removal</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="proc-step">
+            <div class="proc-num">STEP 04</div>
+            <div class="proc-body">
+              <h3>Post-Wipe Verification &amp; Physical Destruction Fallback</h3>
+              <p>No device moves forward on assumption. Every completed wipe is checked to confirm the drive completed sanitization cleanly and contains no readable OS or partitions.</p>
+              <ul>
+                <li>Automated audit JSON log generated with a <strong>SHA-256 integrity hash</strong></li>
+                <li>Any drive that fails wiping, throws I/O errors, or cannot boot is <strong>never resold</strong>—it is segregated for physical destruction (crushing/punching/shredding) with photo/video evidence</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="proc-step">
+            <div class="proc-num">STEP 05</div>
+            <div class="proc-body">
+              <h3>Certificate Issuance &amp; Authorized Recycling Handoff</h3>
+              <p>Once verified, you receive your batch documentation package and payment (for buyback-eligible assets). Clean working hardware can enter refurbishment; all non-reusable hardware and scrap move legally downstream.</p>
+              <ul>
+                <li>Signed <strong>Certificate of Data Erasure</strong> listing every serial number, method &amp; status</li>
+                <li>Non-reusable/end-of-life electronics routed exclusively to <strong>CPCB/SPCB-authorized recycling partners</strong> with GST &amp; disposal records</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="matrix">
+      <div class="container">
+        <div class="section-head">
+          <h2>Storage-Type Sanitization Matrix</h2>
+          <p>Why technical method matters: SSDs, HDDs, and office printers store data differently, so they require different erasure methods.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hardware / Media</th>
+                <th>NIST Tier &amp; Method</th>
+                <th>Verification / Evidence</th>
+                <th>Why Normal Reset Fails</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>NVMe SSD (Modern Laptops)</td>
+                <td><span class="method-tag">Purge — NVMe Sanitize</span><br />or Crypto Erase</td>
+                <td>Controller sanitize log + serial JSON + no partitions</td>
+                <td>Wear-leveling and over-provisioned blocks keep old data hidden from file deletes or simple overwrites.</td>
+              </tr>
+              <tr>
+                <td>SATA SSD</td>
+                <td><span class="method-tag">Purge — ATA Secure Erase</span></td>
+                <td>Command pass log + post-erase read check</td>
+                <td>Simple zero-fill may miss remapped flash cells that firmware-level erase resets.</td>
+              </tr>
+              <tr>
+                <td>Spinning HDD (Desktops / Servers)</td>
+                <td><span class="method-tag">Clear — Overwrite + Verify</span></td>
+                <td>Tool pass log (<code>nwipe</code> verify pass) + serial record</td>
+                <td>Formatting only clears the file table; actual data remains recoverable until overwritten.</td>
+              </tr>
+              <tr>
+                <td>Enterprise Printers / MFPs</td>
+                <td><span class="method-tag">Purge / Destroy</span><br />NVRAM reset + drive wipe/crush</td>
+                <td>Reset checklist + internal drive serial &amp; wipe/destruction proof</td>
+                <td>Office copiers cache scanned IDs, invoices, and confidential PDFs inside internal drives or flash memory.</td>
+              </tr>
+              <tr>
+                <td>Routers / Switches</td>
+                <td><span class="method-tag">Purge — Config Wipe</span></td>
+                <td>Factory-reset verification &amp; cleared startup-config log</td>
+                <td>Startup configs store VPN keys, VLAN maps, SNMP strings, and admin hashes.</td>
+              </tr>
+              <tr>
+                <td>Dead / BIOS-Locked / Failed Drives</td>
+                <td><span class="method-tag method-destroy">Destroy — Physical Crush</span></td>
+                <td>Segregation record + photo/video proof of destruction</td>
+                <td>Software tools cannot reach unreadable platters or locked flash chips, so physical destruction is mandatory.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="trust">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why It&rsquo;s Safe to Hand Over Your Hardware — &amp; How We Stay Legal</h2>
+          <p>Clear accountability protects your IT team during internal security reviews, client audits, and environmental inspections.</p>
+        </div>
+
+        <div class="two-col">
+          <div class="info-card">
+            <h3>How We Protect Your Data</h3>
+            <p>Practical controls built for IT Managers, InfoSec teams, and office admins:</p>
+            <ul class="check-list">
+              <li><span class="check-dot">&#10003;</span><span><strong>Zero third-party leaks:</strong> Drives are never handed to informal scrap dealers or unverified dismantlers prior to verified sanitization or destruction.</span></li>
+              <li><span class="check-dot">&#10003;</span><span><strong>Tamper-evident audit logs:</strong> Serial-wise records include a SHA-256 hash and are retained for at least 5 years for future audit checks.</span></li>
+              <li><span class="check-dot">&#10003;</span><span><strong>Optional witness / video proof:</strong> For sensitive batches, physical destruction photos/videos or on-site drive removal before pickup can be arranged.</span></li>
+              <li><span class="check-dot">&#10003;</span><span><strong>Certified commercial tools on request:</strong> When strict banking or enterprise audits mandate licensed third-party erasure reports, we coordinate certified tooling through authorized partner ITAD workflows.</span></li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>Legal &amp; Regulatory Alignment (India)</h3>
+            <p>Designed to help your organization dispose of IT assets responsibly under Indian requirements:</p>
+            <ul class="check-list">
+              <li><span class="check-dot">&#10003;</span><span><strong>E-Waste (Management) Rules, 2022:</strong> End-of-life dismantling and hazardous waste recycling are executed strictly through <strong>CPCB/SPCB-authorized partner facilities</strong>—never unlicensed yards.</span></li>
+              <li><span class="check-dot">&#10003;</span><span><strong>Paper trail ready:</strong> Written handover manifests, GST invoicing, and authorized recycling/disposal records support your bulk-consumer compliance file.</span></li>
+              <li><span class="check-dot">&#10003;</span><span><strong>Data-protection minded:</strong> Structured erasure and documented destruction help organizations minimize residual personal or employee data exposure before hardware leaves their control (supporting responsible disposal practices consistent with India&rsquo;s DPDP Act, 2023).</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="scope-note">
+          <strong>Transparent Scope Note:</strong> A <em>Certificate of Data Erasure</em> verifies that storage media listed by serial number were sanitized or physically destroyed—it is separate from an <em>E-Waste Recycling / Disposal Certificate</em>, which is issued exclusively by a CPCB/SPCB-authorized recycling facility for end-of-life hardware. Keeping both records together gives your team a complete, honest audit trail. This page summarizes our operational procedures and is not legal advice.
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers for IT Heads, Procurement, and Admin teams.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Is a normal Windows Reset or disk format safe enough before selling laptops?</summary>
+            <p>No. A quick format or standard factory reset removes directory pointers while leaving underlying data recoverable with basic software. On SSDs/NVMe drives, even overwriting files can miss spare wear-leveling blocks—that is why we use firmware-level sanitization (<code>NVMe Sanitize</code> / <code>ATA Secure Erase</code>) or full-disk verified overwrites for HDDs.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens if a laptop won&rsquo;t turn on or a drive fails the wipe?</summary>
+            <p>Any drive that cannot power on, shows bad-sector/I/O errors, or fails verification is pulled aside immediately. It is never resold or passed on intact—it goes to documented physical destruction (crushing/punching/shredding) with photo or video evidence.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do we have to unlock BIOS, BitLocker, or MDM before pickup?</summary>
+            <p>Yes, sharing unlock status in advance speeds up valuation and ensures smooth wiping. Removing BitLocker, BIOS passwords, Apple Activation Lock, and Intune/MDM enrollment lets working laptops be securely erased and valued at higher buyback rates rather than treated as locked scrap.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Will our company receive serial-number documentation?</summary>
+            <p>Yes. Every completed batch receives a signed Certificate of Data Erasure listing Asset Tag, Device/Drive Model, Media Type, Serial Number, Capacity, Sanitization Method, Status (<code>PASS</code> / <code>DESTROYED</code> / <code>FAIL</code>), and SHA-256 log integrity hash.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can we use licensed commercial erasure reports if our audit requires them?</summary>
+            <p>Yes. Standard batches can use our NIST-aligned Linux sanitization and SHA-256 audit logging workflow. If your InfoSec policy explicitly requires a commercial vendor-signed certificate (for example, banking or enterprise compliance), mention it when requesting a quote so we can arrange certified tooling through our authorized ITAD partner chain.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <h2>Ready for a Safe, Audit-Ready Office Clearance?</h2>
+            <p>Share your laptop, desktop, server, or printer list for an indicative buyback quote and secure pickup plan across Ghaziabad, Noida &amp; Delhi-NCR.</p>
+          </div>
+          <a href="index.html#quote" class="btn btn-light">Request Pickup &amp; Quote</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>CircuitLoop</strong> &mdash; Corporate E-Waste Pickup &amp; ITAD Coordination<br />
+        Ghaziabad &amp; Noida, Uttar Pradesh &bull; <span id="contact-line">+91-7300858589 &bull; themoinmalik@gmail.com</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="data-security.html">Data Security</a>
+        <a href="index.html#quote">Request Pickup</a>
+        <span>&copy; 2027</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

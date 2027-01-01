@@ -1,6 +1,11 @@
 # CircuitLoop
 
-Static landing page for **CircuitLoop** — compliant corporate e-waste pickup, certified data destruction, and IT asset buyback across Ghaziabad, Noida, Greater Noida, and Delhi-NCR (executed via CPCB/SPCB-authorized recycling partners).
+Static website for **CircuitLoop** — compliant corporate e-waste pickup, NIST SP 800-88 aligned data wiping procedures, and IT asset buyback across Ghaziabad, Noida, Greater Noida, and Delhi-NCR (executed via CPCB/SPCB-authorized recycling partners).
+
+## Pages
+
+- `index.html` — Main B2B landing page with Quick Buyback Estimator and WhatsApp/Email quote generator.
+- `data-security.html` — Dedicated 5-step data wiping procedure, storage-type sanitization matrix (NVMe/SATA SSD, HDD, printers/MFPs, network gear, dead drives), legal/compliance notes, and FAQ.
 
 ## Quick Customization
 
@@ -15,7 +20,7 @@ const CONFIG = {
 };
 ```
 
-Also update the footer contact text in `index.html` if needed.
+Also update the footer contact text in `index.html` and `data-security.html` if needed.
 
 ## Hosting
 
