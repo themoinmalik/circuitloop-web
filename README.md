@@ -9,9 +9,9 @@ Open `index.html` and update the `CONFIG` object inside the `<script>` tag:
 ```js
 const CONFIG = {
   brandName: "CircuitLoop",
-  whatsappNumber: "919800000000", // Country code + 10-digit number, no '+'
-  email: "pickups@circuitloop.in",
-  displayPhone: "+91-98XXXXXXXX"
+  whatsappNumber: "917300858589", // Country code + 10-digit number, no '+'
+  email: "themoinmalik@gmail.com",
+  displayPhone: "+91-7300858589"
 };
 ```
 
