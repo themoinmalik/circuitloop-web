@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CircuitLoop — Compliant Corporate E-Waste Pickup &amp; ITAD | Ghaziabad &amp; Noida</title>
+  <meta name="description" content="Zero-hassle corporate e-waste pickup, certified data destruction, and IT asset buyback across Ghaziabad, Noida, Greater Noida, and Delhi-NCR through CPCB/SPCB-authorized partners." />
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-alt: #eef0ea;
+      --ink: #17201c;
+      --muted: #52615a;
+      --line: #d6dcd5;
+      --brand: #134031;
+      --brand-hover: #0d2f24;
+      --brand-soft: #e2ece7;
+      --accent: #b86b24;
+      --ok: #1b6a48;
+      --radius: 10px;
+      --max: 1120px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Notice strip so owner knows what to customize */
+    .config-strip {
+      background: var(--brand);
+      color: #e9f1ed;
+      font-size: 12.5px;
+      padding: 8px 0;
+    }
+    .config-strip .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .config-strip strong { color: #ffffff; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      color: var(--brand);
+      white-space: nowrap;
+    }
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: var(--brand);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    nav a:hover { color: var(--brand); }
+    .nav-cta {
+      background: var(--brand);
+      color: #fff !important;
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 13.5px;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--brand-hover); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 56px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(32px, 4.4vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .hero-sub {
+      margin: 0 0 28px;
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 560px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14.5px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--brand-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .btn-secondary:hover { border-color: var(--brand); color: var(--brand); }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+    .trust-item strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .trust-item span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Estimator Card */
+    .estimator-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 28px rgba(23, 32, 28, 0.05);
+    }
+    .estimator-card h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      letter-spacing: -0.015em;
+    }
+    .estimator-desc {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .qty-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .qty-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .qty-meta strong {
+      display: block;
+      font-size: 13.5px;
+    }
+    .qty-meta span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .qty-input {
+      width: 78px;
+      padding: 7px 9px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--surface);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+    }
+    .qty-input:focus {
+      outline: 2px solid rgba(19, 64, 49, 0.25);
+      border-color: var(--brand);
+    }
+    .estimate-result {
+      background: var(--brand-soft);
+      border-radius: 9px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .estimate-label {
+      font-size: 12px;
+      color: var(--brand);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .estimate-value {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--brand);
+      margin: 2px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .estimate-note {
+      font-size: 12px;
+      color: #2f5144;
+    }
+
+    /* Sections */
+    section.block {
+      padding: 60px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 34px;
+    }
+    .section-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 3vw, 32px);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    /* Services grid */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .service-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .service-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+    .service-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Process */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .step {
+      padding: 20px 18px;
+      border-top: 2px solid var(--brand);
+      background: var(--surface);
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+    .step-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      margin-bottom: 6px;
+    }
+    .step h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+    }
+    .step p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Areas + Quote form */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .area-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 18px 0 24px;
+      padding: 0;
+      list-style: none;
+    }
+    .area-list li {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
+    .area-list li strong {
+      display: block;
+      font-size: 13px;
+      color: var(--brand);
+    }
+    .compliance-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .compliance-box strong { color: var(--ink); }
+
+    /* Form */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 6px 22px rgba(23, 32, 28, 0.04);
+    }
+    .form-card h3 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      letter-spacing: -0.015em;
+    }
+    .form-card > p {
+      margin: 0 0 20px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--bg);
+      font-size: 14px;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: 2px solid rgba(19, 64, 49, 0.22);
+      border-color: var(--brand);
+      background: var(--surface);
+    }
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .output-box {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--brand-soft);
+      border: 1px solid #bfd2c9;
+      font-size: 13px;
+    }
+    .output-box.visible { display: block; }
+    .output-box pre {
+      margin: 8px 0 10px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: var(--surface);
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0 40px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid, .split-grid { grid-template-columns: 1fr; }
+      .service-grid { grid-template-columns: 1fr 1fr; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      nav a:not(.nav-cta) { display: none; }
+      .hero { padding: 40px 0 38px; }
+      .trust-row, .service-grid, .process-grid, .form-row, .area-list {
+        grid-template-columns: 1fr;
+      }
+      section.block { padding: 44px 0; }
+      .estimator-card, .form-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+    <div class="container nav-inner">
+      <a href="#top" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="7 19 3 19 6 13"></polyline>
+            <polyline points="17 5 21 5 18 11"></polyline>
+            <path d="M21 15l-3 5-3-1"></path>
+            <path d="M12 3l4 7H8l4-7z"></path>
+            <path d="M7 19h10"></path>
+          </svg>
+        </span>
+        <span id="brand-name-nav">CircuitLoop</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#process">How It Works</a>
+        <a href="#areas">Service Areas</a>
+        <a href="#quote" class="nav-cta">Request Pickup</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Ghaziabad &bull; Noida &bull; Delhi-NCR</span>
+          <h1>Compliant E-Waste Pickup &amp; IT Asset Buyback for Offices</h1>
+          <p class="hero-sub">
+            Turn retired laptops, servers, desktops, monitors, and office electronics into recovered value—with zero headache pickup, data wiping documentation, and disposal certificates executed through CPCB/SPCB-authorized recycling partners.
+          </p>
+          <div class="hero-actions">
+            <a href="#quote" class="btn btn-primary">Schedule Free Inspection</a>
+            <a href="#services" class="btn btn-secondary">View Accepted Items</a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item">
+              <strong>Authorized Chain</strong>
+              <span>CPCB/SPCB-compliant partner recycling &amp; certificates</span>
+            </div>
+            <div class="trust-item">
+              <strong>Data Security First</strong>
+              <span>Serial-wise asset log &amp; wipe / destruction proof</span>
+            </div>
+            <div class="trust-item">
+              <strong>Fast NCR Pickup</strong>
+              <span>Same-week pickup across Noida, GZB &amp; East Delhi</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="estimator-card" aria-label="Instant buyback estimator">
+          <h2>Quick Buyback Estimator</h2>
+          <p class="estimator-desc">Enter approximate unit counts for a rough corporate valuation range.</p>
+          <div class="qty-list">
+            <div class="qty-row">
+              <div class="qty-meta">
+                <strong>Laptops (Working / Repairable)</strong>
+                <span>Dell, HP, Lenovo, MacBook</span>
+              </div>
+              <input type="number" min="0" value="10" id="qty-laptop" class="qty-input" aria-label="Laptop count" />
+            </div>
+            <div class="qty-row">
+              <div class="qty-meta">
+                <strong>Desktops / CPUs</strong>
+                <span>Office towers &amp; mini PCs</span>
+              </div>
+              <input type="number" min="0" value="5" id="qty-desktop" class="qty-input" aria-label="Desktop count" />
+            </div>
+            <div class="qty-row">
+              <div class="qty-meta">
+                <strong>LED Monitors / Printers</strong>
+                <span>19&quot;–27&quot; displays, office printers</span>
+              </div>
+              <input type="number" min="0" value="8" id="qty-monitor" class="qty-input" aria-label="Monitor and printer count" />
+            </div>
+            <div class="qty-row">
+              <div class="qty-meta">
+                <strong>Servers / Networking Gear</strong>
+                <span>Rack servers, switches, routers</span>
+              </div>
+              <input type="number" min="0" value="1" id="qty-server" class="qty-input" aria-label="Server and networking count" />
+            </div>
+            <div class="qty-row">
+              <div class="qty-meta">
+                <strong>UPS / Dead E-Waste (kg)</strong>
+                <span>Scrap electronics, cables, boards</span>
+              </div>
+              <input type="number" min="0" value="40" id="qty-scrap" class="qty-input" aria-label="Scrap weight in kg" />
+            </div>
+          </div>
+
+          <div class="estimate-result">
+            <div class="estimate-label">Indicative Value Range</div>
+            <div class="estimate-value" id="estimate-range">₹78,000 – ₹1,85,000</div>
+            <div class="estimate-note" id="estimate-eligibility">Eligible for free NCR doorstep pickup &amp; asset manifest.</div>
+          </div>
+
+          <button type="button" class="btn btn-primary" style="width:100%" id="apply-estimate-btn">
+            Attach Estimate to Pickup Request
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for IT Teams, Admin Heads &amp; Factory Procurement</h2>
+          <p>Simple documentation, transparent grading, and clean payouts—without the risk of handing office hardware to informal scrap dealers.</p>
+        </div>
+        <div class="service-grid">
+          <div class="service-card">
+            <div class="service-num">01</div>
+            <h3>Corporate ITAD &amp; Buyback</h3>
+            <p>Fair per-unit grading for laptops, desktops, servers, monitors, switches, and accessories—rather than flat scrap-per-kg pricing.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-num">02</div>
+            <h3>Data Destruction Proof</h3>
+            <p>Serial-number tracking with certified drive wiping reports or physical hard-disk destruction evidence for internal IT audits.</p>
+          </div>
+          <div class="service-card">
+            <div class="service-num">03</div>
+            <h3>Bulk E-Waste Recycling</h3>
+            <p>Responsible clearance for dead electronics, UPS systems, cables, PCBs, panels, and institutional lab equipment via authorized recyclers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="process">
+      <div class="container">
+        <div class="section-head">
+          <h2>4-Step Audit-Safe Pickup Process</h2>
+          <p>Designed to finish smoothly in a single working week with full paper trail.</p>
+        </div>
+        <div class="process-grid">
+          <div class="step">
+            <div class="step-label">STEP 1</div>
+            <h3>Share Asset List</h3>
+            <p>Send a quick Excel list, photos, or request a 15-minute on-site walkthrough for an itemized quote.</p>
+          </div>
+          <div class="step">
+            <div class="step-label">STEP 2</div>
+            <h3>Confirm &amp; Schedule</h3>
+            <p>Approve the written buyback quote and pick a convenient weekday or weekend removal slot.</p>
+          </div>
+          <div class="step">
+            <div class="step-label">STEP 3</div>
+            <h3>Pack, Weigh &amp; Wipe</h3>
+            <p>Our logistics team handles packing, serial-number capture, digital weighing, and secure loading.</p>
+          </div>
+          <div class="step">
+            <div class="step-label">STEP 4</div>
+            <h3>Payment &amp; Certificate</h3>
+            <p>Receive instant bank transfer (NEFT/RTGS) along with authorized recycling/disposal documentation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="areas">
+      <div class="container split-grid">
+        <div>
+          <div class="section-head" style="margin-bottom: 12px;">
+            <h2>Fast Pickup Across Delhi-NCR</h2>
+            <p>Headquartered in Ghaziabad with direct dispatch access to Noida IT hubs, industrial belts, and East Delhi.</p>
+          </div>
+          <ul class="area-list">
+            <li><strong>Noida IT Belt</strong>Sec 62, 63, 125, 132, 135, 142</li>
+            <li><strong>Ghaziabad Commercial</strong>Vaishali, Kaushambi, Indirapuram, RDC</li>
+            <li><strong>Industrial Estates</strong>Sahibabad Site-IV, Bulandshahr Rd, M.G. Rd</li>
+            <li><strong>Greater Noida &amp; Delhi</strong>Surajpur, Ecotech, Patparganj, Okhla</li>
+          </ul>
+          <div class="compliance-box">
+            <strong>Compliance Disclosure:</strong> All dismantling, hazardous waste handling, and end-of-life e-waste recycling are executed strictly through CPCB/SPCB-authorized partner facilities under India&rsquo;s E-Waste (Management) Rules, 2022. Disposal documentation and GST invoicing are issued through the authorized chain for every corporate batch.
+          </div>
+        </div>
+
+        <div class="form-card" id="quote">
+          <h3>Request a Valuation or On-Site Audit</h3>
+          <p>Submit details below to generate a pre-filled WhatsApp or Email message—no waiting, instant response.</p>
+          <form id="pickup-form">
+            <div class="form-row">
+              <div class="field">
+                <label for="f-company">Company / Organization</label>
+                <input id="f-company" type="text" placeholder="e.g., Acme Tech Pvt Ltd" required />
+              </div>
+              <div class="field">
+                <label for="f-name">Your Name &amp; Role</label>
+                <input id="f-name" type="text" placeholder="e.g., Rahul, IT Manager" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="f-phone">Phone / WhatsApp</label>
+                <input id="f-phone" type="tel" placeholder="10-digit mobile number" required />
+              </div>
+              <div class="field">
+                <label for="f-location">Pickup Area</label>
+                <select id="f-location">
+                  <option>Noida (Sec 62 / 63 / 125 / 135)</option>
+                  <option>Ghaziabad (Vaishali / Indirapuram / RDC)</option>
+                  <option>Sahibabad / Bulandshahr Rd Industrial Area</option>
+                  <option>Greater Noida (Ecotech / Surajpur)</option>
+                  <option>East Delhi / Other NCR</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-notes">Asset Summary / Notes</label>
+              <textarea id="f-notes" rows="3" placeholder="e.g., 15 Dell laptops (i5/i7, 2021–2023), 8 monitors, 2 UPS units. Need data wipe certificate."></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Prepare Pickup Inquiry</button>
+              <button type="button" class="btn btn-secondary" id="wa-btn">Send via WhatsApp</button>
+              <button type="button" class="btn btn-secondary" id="mail-btn">Open Email Draft</button>
+            </div>
+          </form>
+
+          <div class="output-box" id="inquiry-output" aria-live="polite">
+            <strong>Ready to send!</strong> Copy this inquiry or use the WhatsApp / Email buttons above:
+            <pre id="inquiry-text"></pre>
+            <button type="button" class="btn btn-secondary" style="padding:7px 12px;font-size:12.5px" id="copy-btn">Copy Message</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong id="brand-name-footer">CircuitLoop</strong> &mdash; Corporate E-Waste Pickup &amp; ITAD Coordination<br />
+        Ghaziabad &amp; Noida, Uttar Pradesh &bull; <span id="contact-line">+91-98XXXXXXXX &bull; pickups@circuitloop.in</span>
+      </div>
+      <div>
+        Processed via CPCB/SPCB-authorized recycling partners &bull; &copy; 2027
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // === 1-MINUTE LAUNCH CONFIG (Replace with your real details before hosting) ===
+    const CONFIG = {
+      brandName: "CircuitLoop",
+      whatsappNumber: "919800000000", // country code + 10-digit number, no '+'
+      email: "pickups@circuitloop.in",
+      displayPhone: "+91-98XXXXXXXX"
+    };
+
+    document.getElementById("brand-name-nav").textContent = CONFIG.brandName;
+    document.getElementById("brand-name-footer").textContent = CONFIG.brandName;
+    document.getElementById("contact-line").textContent = `${CONFIG.displayPhone} • ${CONFIG.email}`;
+
+    // === Estimator Rates (Indicative NCR corporate ranges in INR) ===
+    const RATES = {
+      laptop: [5500, 14000],
+      desktop: [2500, 5500],
+      monitor: [900, 2200],
+      server: [5000, 18000],
+      scrap: [40, 90]
+    };
+
+    const formatINR = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
+
+    function getCounts() {
+      return {
+        laptop: Math.max(0, Number(document.getElementById("qty-laptop").value) || 0),
+        desktop: Math.max(0, Number(document.getElementById("qty-desktop").value) || 0),
+        monitor: Math.max(0, Number(document.getElementById("qty-monitor").value) || 0),
+        server: Math.max(0, Number(document.getElementById("qty-server").value) || 0),
+        scrap: Math.max(0, Number(document.getElementById("qty-scrap").value) || 0)
+      };
+    }
+
+    function updateEstimate() {
+      const c = getCounts();
+      let minTotal = 0, maxTotal = 0;
+      for (const k of Object.keys(RATES)) {
+        minTotal += c[k] * RATES[k][0];
+        maxTotal += c[k] * RATES[k][1];
+      }
+      const rangeEl = document.getElementById("estimate-range");
+      const eligEl = document.getElementById("estimate-eligibility");
+      rangeEl.textContent = minTotal === 0 ? "₹0" : `${formatINR(minTotal)} – ${formatINR(maxTotal)}`;
+      if (minTotal >= 15000) {
+        eligEl.textContent = "Eligible for free NCR doorstep pickup & asset manifest.";
+      } else if (minTotal > 0) {
+        eligEl.textContent = "Small batch — consolidated pickup available in Ghaziabad/Noida.";
+      } else {
+        eligEl.textContent = "Enter approximate quantities above to calculate.";
+      }
+      return { c, minTotal, maxTotal };
+    }
+
+    ["qty-laptop", "qty-desktop", "qty-monitor", "qty-server", "qty-scrap"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateEstimate);
+    });
+    updateEstimate();
+
+    document.getElementById("apply-estimate-btn").addEventListener("click", () => {
+      const { c, minTotal, maxTotal } = updateEstimate();
+      const parts = [];
+      if (c.laptop) parts.push(`${c.laptop} laptops`);
+      if (c.desktop) parts.push(`${c.desktop} desktops`);
+      if (c.monitor) parts.push(`${c.monitor} monitors/printers`);
+      if (c.server) parts.push(`${c.server} servers/networking`);
+      if (c.scrap) parts.push(`${c.scrap} kg UPS/scrap`);
+      const summary = parts.length
+        ? `Estimated stock: ${parts.join(", ")} (Indicative range: ${formatINR(minTotal)} – ${formatINR(maxTotal)}). Please share exact quote & authorized pickup availability.`
+        : "Please share pickup valuation details.";
+      document.getElementById("f-notes").value = summary;
+      document.getElementById("quote").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("f-company").focus({ preventScroll: true });
+    });
+
+    function buildInquiryMessage() {
+      const company = document.getElementById("f-company").value.trim() || "[Company Name]";
+      const name = document.getElementById("f-name").value.trim() || "[Contact Name]";
+      const phone = document.getElementById("f-phone").value.trim() || "[Phone]";
+      const location = document.getElementById("f-location").value;
+      const notes = document.getElementById("f-notes").value.trim() || "[Asset details pending]";
+      return [
+        `E-Waste / ITAD Pickup Inquiry — ${CONFIG.brandName}`,
+        `Company: ${company}`,
+        `Contact: ${name} (${phone})`,
+        `Area: ${location}`,
+        `Details: ${notes}`,
+        `Requirements: Buyback quote, pickup schedule & CPCB-authorized disposal docs.`
+      ].join("\n");
+    }
+
+    const outputBox = document.getElementById("inquiry-output");
+    const outputText = document.getElementById("inquiry-text");
+
+    document.getElementById("pickup-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      outputText.textContent = buildInquiryMessage();
+      outputBox.classList.add("visible");
+    });
+
+    document.getElementById("wa-btn").addEventListener("click", () => {
+      const msg = buildInquiryMessage();
+      outputText.textContent = msg;
+      outputBox.classList.add("visible");
+      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    });
+
+    document.getElementById("mail-btn").addEventListener("click", () => {
+      const msg = buildInquiryMessage();
+      outputText.textContent = msg;
+      outputBox.classList.add("visible");
+      const subject = `E-Waste Pickup Request — ${document.getElementById("f-company").value.trim() || "NCR Corporate"}`;
+      window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
+    });
+
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      const btn = document.getElementById("copy-btn");
+      try {
+        await navigator.clipboard.writeText(outputText.textContent);
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = "Copy Message"), 1800);
+      } catch {
+        btn.textContent = "Select & Copy Above";
+      }
+    });
+  </script>
+</body>
+</html>
