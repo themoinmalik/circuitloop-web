@@ -24,9 +24,12 @@ Open `index.html` and update the `CONFIG` object inside the `<script>` tag:
 ```js
 const CONFIG = {
   brandName: "CircuitLoop",
-  whatsappNumber: "917300858589", // Country code + 10-digit number, no '+'
-  email: "themoinmalik@gmail.com",
-  displayPhone: "+91-7300858589"
+  whatsappNumber: "919999900000", // Country code + 10-digit number, no '+' (PLACEHOLDER)
+  email: "team.circuitloop@gmail.com",
+  displayPhone: "+91-9999900000", // PLACEHOLDER
+  instagram: "circuitloop.in", // Instagram username, no '@'
+  linkedin: "https://www.linkedin.com/company/circuitloop/",
+  facebook: "" // Facebook page URL (empty = card hidden)
 };
 ```
 

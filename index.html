@@ -479,6 +479,35 @@
       color: var(--ink);
     }
 
+    /* Social Connect */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .social-card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      transition: border-color 0.15s ease;
+    }
+    .social-card:hover { border-color: var(--brand); }
+    .social-card[hidden] { display: none; }
+    .social-card strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--brand);
+    }
+    .social-card span {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
     /* Footer */
     footer {
       padding: 28px 0 40px;
@@ -501,7 +530,7 @@
     @media (max-width: 640px) {
       nav a:not(.nav-cta) { display: none; }
       .hero { padding: 40px 0 38px; }
-      .trust-row, .service-grid, .process-grid, .form-row, .area-list {
+      .trust-row, .service-grid, .process-grid, .form-row, .area-list, .social-grid {
         grid-template-columns: 1fr;
       }
       section.block { padding: 44px 0; }
@@ -741,13 +770,36 @@
         </div>
       </div>
     </section>
+
+    <section class="block" id="connect">
+      <div class="container">
+        <div class="section-head">
+          <h2>Connect With Us</h2>
+          <p>Follow CircuitLoop or message us directly on social media.</p>
+        </div>
+        <div class="social-grid">
+          <a class="social-card" id="social-linkedin" target="_blank" rel="noopener" hidden>
+            <strong>LinkedIn</strong>
+            <span>CircuitLoop company page</span>
+          </a>
+          <a class="social-card" id="social-facebook" target="_blank" rel="noopener" hidden>
+            <strong>Facebook</strong>
+            <span>CircuitLoop on Facebook</span>
+          </a>
+          <a class="social-card" id="social-instagram" target="_blank" rel="noopener" hidden>
+            <strong>Instagram</strong>
+            <span id="social-instagram-handle"></span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
       <div>
         <strong id="brand-name-footer">CircuitLoop</strong> &mdash; Corporate E-Waste Pickup &amp; ITAD Coordination<br />
-        Ghaziabad &amp; Noida, Uttar Pradesh &bull; <span id="contact-line">+91-7300858589 &bull; themoinmalik@gmail.com</span>
+        Ghaziabad &amp; Noida, Uttar Pradesh &bull; <span id="contact-line">+91-9999900000 &bull; team.circuitloop@gmail.com &bull; <a href="https://instagram.com/circuitloop.in" target="_blank" rel="noopener" style="text-decoration:underline;">Instagram: @circuitloop.in</a></span>
       </div>
       <div>
         <a href="data-security.html" style="color:var(--brand);font-weight:600;text-decoration:underline;">Data Security &amp; Wiping SOP</a> &bull; Processed via CPCB/SPCB-authorized recycling partners &bull; &copy; 2027
@@ -759,14 +811,32 @@
     // === 1-MINUTE LAUNCH CONFIG (Replace with your real details before hosting) ===
     const CONFIG = {
       brandName: "CircuitLoop",
-      whatsappNumber: "917300858589", // country code + 10-digit number, no '+'
-      email: "themoinmalik@gmail.com",
-      displayPhone: "+91-7300858589"
+      whatsappNumber: "919999900000", // country code + 10-digit number, no '+' (PLACEHOLDER)
+      email: "team.circuitloop@gmail.com",
+      displayPhone: "+91-9999900000", // PLACEHOLDER
+      instagram: "circuitloop.in", // Instagram username, no '@'
+      linkedin: "https://www.linkedin.com/company/circuitloop/",
+      facebook: "" // Facebook page URL (leave empty to hide the card)
     };
+
+    // Social cards: a card is shown only when its URL is set
+    const SOCIAL_LINKS = {
+      linkedin: CONFIG.linkedin,
+      facebook: CONFIG.facebook,
+      instagram: CONFIG.instagram ? `https://instagram.com/${CONFIG.instagram}` : ""
+    };
+    for (const [name, url] of Object.entries(SOCIAL_LINKS)) {
+      const card = document.getElementById(`social-${name}`);
+      if (url) {
+        card.href = url;
+        card.hidden = false;
+      }
+    }
+    document.getElementById("social-instagram-handle").textContent = `@${CONFIG.instagram}`;
 
     document.getElementById("brand-name-nav").textContent = CONFIG.brandName;
     document.getElementById("brand-name-footer").textContent = CONFIG.brandName;
-    document.getElementById("contact-line").textContent = `${CONFIG.displayPhone} • ${CONFIG.email}`;
+    document.getElementById("contact-line").innerHTML = `${CONFIG.displayPhone} • ${CONFIG.email} • <a href="https://instagram.com/${CONFIG.instagram}" target="_blank" rel="noopener" style="text-decoration:underline;">Instagram: @${CONFIG.instagram}</a>`;
 
     // === Estimator Rates (Indicative NCR corporate ranges in INR) ===
     const RATES = {
